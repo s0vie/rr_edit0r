@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-# v2 (PySide6). Build with:  pyinstaller RetroRewindSaveEditor.spec --distpath dist\v2.5.1
+# v2 (PySide6). Build with:  pyinstaller RetroRewindSaveEditor.spec --distpath dist\v2.5.2
 # (dist\RetroRewindSaveEditor.exe is the v1 build whose hash was sent to Microsoft -- don't overwrite it)
 
 a = Analysis(

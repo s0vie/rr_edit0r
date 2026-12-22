@@ -79,9 +79,8 @@ def mod_info(layout: mm.GameLayout | None) -> ModInfo:
 
 
 def install_mod(layout: mm.GameLayout) -> mm.Mod:
-    """copy the bundled rrlights into the library + switch it on"""
-    if not layout.lua_mods:
-        raise mm.ModError("The light mod runs on UE4SS. Turn UE4SS on in ⚙ MODS first.")
+    """copy the bundled rrlights into the library + switch it on (gets ue4ss first, like co-op)"""
+    layout = mm.ensure_ue4ss(layout)
     # keep the game's last settings: an update doesn't reset the lights
     ctl = layout.lua_mods / MOD_NAME / "control.txt"
     try:

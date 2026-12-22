@@ -8,7 +8,7 @@
 
 `root@s0vie:~/code/RR_edit0r # ./play --co-op`
 
-[![version](https://img.shields.io/badge/RR__edit0r-v2.5.1-ff2fd6?style=flat-square&labelColor=0e0b16)](https://s0vie.online/retro-rewind-coop)
+[![version](https://img.shields.io/badge/RR__edit0r-v2.5.2-ff2fd6?style=flat-square&labelColor=0e0b16)](https://s0vie.online/retro-rewind-coop)
 [![windows](https://img.shields.io/badge/windows-10%20%2F%2011-35f2ff?style=flat-square&labelColor=0e0b16)](#get_ittxt)
 [![players](https://img.shields.io/badge/co--op-up%20to%204%20players-46ff7a?style=flat-square&labelColor=0e0b16)](#how_to_playtxt)
 [![license](https://img.shields.io/badge/license-PolyForm%20Noncommercial-ffb22e?style=flat-square&labelColor=0e0b16)](LICENSE)
@@ -101,10 +101,10 @@ everyone needs **RR_edit0r v2.5.1** or newer. unzip it, run `RR_edit0r.exe`, it 
 
 ### `get_it.txt`
 
-**[download RR_edit0r v2.5.1 (.zip, 39.5 MB)](https://s0vie.online/retro-rewind-coop)** from s0vie.online. windows 10 / 11, unzip + run, nothing to install.
+**[download RR_edit0r v2.5.2 (.zip, 39.5 MB)](https://s0vie.online/retro-rewind-coop)** from s0vie.online. windows 10 / 11, unzip + run, nothing to install.
 
 ```
-RR_edit0r.exe  SHA-256  459b310afa9766638d09657ea1eae455f361ab61c14e490dea3b5d1b06fce720
+RR_edit0r.exe  SHA-256  86bbd5185997f30a5810f0527b36d0a63367267bf942596636dd2f2fdae46c56
 ```
 
 > [!NOTE]
@@ -119,10 +119,10 @@ py -3.11 -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 python app.py                                   & rem run it from source
-pyinstaller RetroRewindSaveEditor.spec --distpath dist\v2.5.1
+pyinstaller RetroRewindSaveEditor.spec --distpath dist\v2.5.2
 ```
 
-the exe lands in `dist\v2.5.1\RetroRewindSaveEditor.exe` (the release renames it `RR_edit0r.exe`).
+the exe lands in `dist\v2.5.2\RetroRewindSaveEditor.exe` (the release renames it `RR_edit0r.exe`).
 PyInstaller builds aren't byte-for-byte reproducible, so a self-built exe works the same but has its own SHA-256.
 tests (no game, steam or site needed): `py -3.11 tests\test_coop.py` and `py -3.11 tests\test_update.py`.
 
@@ -155,7 +155,7 @@ tests (no game, steam or site needed): `py -3.11 tests\test_coop.py` and `py -3.
 nothing runs in the background, except PLAY CO-OP's steam helper during a session. no telemetry, no analytics. the co-op mod updates by itself; the editor doesn't, PLAY CO-OP only says when a newer one is out.
 
 **network.** only when you press the button for it:
-- ⚙ MODS → GET UE4SS: `github.com/UE4SS-RE/RE-UE4SS` release `UE4SS_v3.0.1-1212-gd4aebbf0.zip`, refused unless it matches a hard-coded size + SHA-256.
+- ⚙ MODS → GET UE4SS (INSTALL LIGHT MOD and PLAY CO-OP get it by themselves when it's missing): `github.com/UE4SS-RE/RE-UE4SS` release `UE4SS_v3.0.1-1212-gd4aebbf0.zip`, refused unless it matches a hard-coded size + SHA-256.
 - ▣ TV → GET VIDEO TOOLS: `yt-dlp.exe` from `github.com/yt-dlp/yt-dlp` and ffmpeg from `github.com/BtbN/FFmpeg-Builds`, each checked against the SHA-256 list published in the same release. ▣ TV → GET runs yt-dlp on the link you pasted.
 - PLAY CO-OP, when its window opens: asks `s0vie.online/code/rrcoop/latest.json` whether there's a newer co-op mod. it's only used if it carries s0vie's Ed25519 signature and matches its size + SHA-256.
 - PLAY CO-OP: a second copy of the editor (`--steam-agent`) talks to the steam client that's already running, through the game's own `steam_api64.dll`. it reads which friends are in the game, shows them you're hosting along with the names of your mods, sends the invites you click, and carries the game's traffic through steam. only steam friends are let in. while you host, the game also listens on UDP port 27015.

@@ -93,7 +93,8 @@ class LightsTab(QWidget):
         mrow.addWidget(self.mod_btn)
         ml.addLayout(mrow)
         ml.addWidget(label("A small UE4SS mod that lets this tab recolor the store's lights while you play. "
-                           "Install it once with the game closed; after that everything here works live.",
+                           "Install it once with the game closed (it gets UE4SS too if you don't have it); "
+                           "after that everything here works live.",
                            "hint", wrap=True))
         lay.addWidget(mf)
 
@@ -338,21 +339,20 @@ class LightsTab(QWidget):
 
     def _mod_button(self):
         st = self.info.state
-        if st == "no_ue4ss":
-            self.win.tabs.setCurrentWidget(self.win.mods_page)
-            return
-        if st not in ("missing", "old") or self.win.writing or not self.win._guard_game():
+        if st not in ("no_ue4ss", "missing", "old") or self.win.writing or not self.win._guard_game():
             return
         lay = self.layout_g
+        what = "UE4SS + light mod" if st == "no_ue4ss" else "light mod"
 
         def done(_m):
-            say("DONE", "light mod installed: start the game (▶ PLAY SOLO) and it connects by itself")
-            self.win._flash("✓ light mod installed -- start the game to use it")
+            say("DONE", f"{what} installed: start the game (▶ PLAY SOLO) and it connects by itself")
+            self.win._flash(f"✓ {what} installed -- start the game to use it")
             self._last_sent = None
             self.win._load_mods()
 
         self.win._run(lambda: ll.install_mod(lay), done, "write",
-                      label="UPDATING LIGHT MOD" if st == "old" else "INSTALLING LIGHT MOD")
+                      label={"no_ue4ss": "GETTING UE4SS + LIGHT MOD", "old": "UPDATING LIGHT MOD"}.get(
+                          st, "INSTALLING LIGHT MOD"))
 
     # ----- areas -----
 
@@ -561,7 +561,8 @@ class LightsTab(QWidget):
         if st == "no_game":
             text, col, btn, can = "game folder not found -- set it in ⚙ MODS", T.WARN, "⬇ INSTALL LIGHT MOD", False
         elif st == "no_ue4ss":
-            text, col, btn, can = "needs UE4SS -- turn it on in ⚙ MODS first", T.WARN, "→ ⚙ MODS", True
+            text, col, btn, can = ("not installed (UE4SS, the mod loader, comes with it)", T.MUTED,
+                                   "⬇ INSTALL LIGHT MOD", not running)
         elif st == "missing":
             text, col, btn, can = "not installed", T.MUTED, "⬇ INSTALL LIGHT MOD", not running
         elif st == "old":
@@ -581,7 +582,7 @@ class LightsTab(QWidget):
         self.mod_state.setText(f"<span style='color:{col}'>{text}</span>")
         self.mod_btn.setText(btn)
         self.mod_btn.setEnabled(can and not self.win.writing)
-        self.mod_btn.setToolTip("close the game first" if running and st in ("missing", "old") else "")
+        self.mod_btn.setToolTip("close the game first" if running and st in ("no_ue4ss", "missing", "old") else "")
 
         self.on_btn.setText("◉ LIGHTS ON" if self.s.on else "○ LIGHTS OFF")
         self.on_btn.setObjectName("primary" if self.s.on else "")

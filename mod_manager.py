@@ -611,6 +611,21 @@ def install_ue4ss(layout: GameLayout) -> Mod:
     return mod
 
 
+def ensure_ue4ss(layout: GameLayout) -> GameLayout:
+    """ue4ss for co-op / the light mod: library copy on, else download (game closed) -> the fresh layout"""
+    if layout.ue4ss_installed:
+        return layout
+    lib = ue4ss_entry(list_mods(layout))
+    if lib:
+        enable(lib.id, layout)
+    else:
+        install_ue4ss(layout)
+    layout = game_layout(layout.install)
+    if not layout.lua_mods:
+        raise ModError("UE4SS was installed but can't be found in the game folder -- see the console.")
+    return layout
+
+
 def uninstall(mod: Mod, layout: GameLayout | None):
     if not mod.managed:
         if layout is None:

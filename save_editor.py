@@ -18,7 +18,7 @@ from pathlib import Path
 
 from SavConverter.SavReader import SavReader
 
-EDITOR_VERSION = "2.5.1"
+EDITOR_VERSION = "2.5.2"
 
 log = logging.getLogger("rr")
 

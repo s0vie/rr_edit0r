@@ -115,15 +115,7 @@ def _config_version(config: Path) -> str | None:
 
 def set_up(layout: mm.GameLayout) -> mm.GameLayout:
     """do everything Setup.todo() lists (game closed) -> the fresh layout"""
-    if not layout.ue4ss_installed:
-        lib = mm.ue4ss_entry(mm.list_mods(layout))
-        if lib:
-            mm.enable(lib.id, layout)
-        else:
-            mm.install_ue4ss(layout)
-        layout = mm.game_layout(layout.install)
-        if not layout.lua_mods:
-            raise mm.ModError("UE4SS was installed but can't be found in the game folder -- see the console.")
+    layout = mm.ensure_ue4ss(layout)
 
     for name in OLD_MODS:
         folder = layout.lua_mods / name
