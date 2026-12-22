@@ -1,0 +1,6 @@
+# exact versions the v2.0 release (RR_edit0r.exe) was built with, on Python 3.11.9 (Windows 11, x64)
+PySide6==6.12.0
+pycaw==20260927
+comtypes==1.4.17
+psutil==7.2.2
+pyinstaller==6.19.0
